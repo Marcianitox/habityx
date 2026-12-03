@@ -20,7 +20,11 @@
   .fecha { color: var(--suave); margin-bottom: 22px; }
   .aviso { background: var(--aviso); border: 1px solid var(--linea); border-radius: 12px; padding: 14px 18px; margin-bottom: 8px; }
   .mayus { text-transform: none; font-weight: 600; }
-  hr { border: 0; border-top: 1px solid var(--linea); margin: 56px 0; }
+  /* Un idioma por vez: español, o inglés si la dirección termina en #en */
+  section { scroll-margin-top: 32px; }
+  #en { display: none; }
+  #en:target { display: block; }
+  main:has(#en:target) #es { display: none; }
 </style>
 </head>
 <body>
@@ -28,7 +32,7 @@
 
 <!-- ===================================================== ESPAÑOL ===================================================== -->
 <section id="es" lang="es">
-  <nav>Términos y Condiciones · <a href="privacidad.html">Política de Privacidad</a> · <a href="#en">English</a></nav>
+  <nav>Términos y Condiciones · <a href="privacidad.html#es">Política de Privacidad</a> · <a href="#en">English</a></nav>
 
   <h1>Términos y Condiciones de Uso de Habityx</h1>
   <p class="fecha">Fecha de última actualización: 3 de diciembre de 2026</p>
@@ -39,9 +43,10 @@
 
   <h2>1. OBJETO, PARTES Y ACEPTACIÓN</h2>
   <p>1.1. Los presentes Términos y Condiciones de Uso (en adelante, los «Términos») regulan el acceso a la aplicación móvil denominada «Habityx» y su utilización (en adelante, la «Aplicación»), desarrollada y distribuida por Juan Ignacio Giraudo (en adelante, el «Desarrollador»).</p>
-  <p>1.2. Toda persona que descargue, instale, acceda o utilice la Aplicación (en adelante, el «Usuario») declara haber leído, comprendido y aceptado en forma íntegra, libre e incondicional estos Términos y la Política de Privacidad publicada en <a href="https://marcianitox.github.io/habityx/privacidad.html">https://marcianitox.github.io/habityx/privacidad.html</a> (en adelante, la «Política de Privacidad»), que forma parte integrante de ellos.</p>
-  <p>1.3. Si el Usuario no acepta estos Términos en su totalidad, deberá abstenerse de utilizar la Aplicación y desinstalarla de sus dispositivos.</p>
-  <p>1.4. El Usuario declara contar con capacidad legal suficiente para aceptar estos Términos. Si el Usuario es menor de edad conforme a la ley de su país de residencia, declara que su madre, padre, tutor o representante legal ha leído y aceptado estos Términos en su nombre y asume la supervisión del uso que haga de la Aplicación. En ese caso, las referencias al Usuario comprenden también a dicho representante.</p>
+  <p>1.2. Toda persona que descargue, instale, acceda o utilice la Aplicación (en adelante, el «Usuario») declara haber leído, comprendido y aceptado en forma íntegra, libre e incondicional estos Términos y la Política de Privacidad publicada en <a href="https://marcianitox.github.io/habityx/privacidad.html#es">https://marcianitox.github.io/habityx/privacidad.html</a> (en adelante, la «Política de Privacidad»), que forma parte integrante de ellos.</p>
+  <p>1.3. Antes de su primer uso, la Aplicación solicita al Usuario que acepte en forma expresa estos Términos y la Política de Privacidad, mediante la casilla y el botón previstos a tal efecto. La utilización de la Aplicación importa, en todo caso, su aceptación.</p>
+  <p>1.4. Si el Usuario no acepta estos Términos en su totalidad, deberá abstenerse de utilizar la Aplicación y desinstalarla de sus dispositivos.</p>
+  <p>1.5. El Usuario declara contar con capacidad legal suficiente para aceptar estos Términos. Si el Usuario es menor de edad conforme a la ley de su país de residencia, declara que su madre, padre, tutor o representante legal ha leído y aceptado estos Términos en su nombre y asume la supervisión del uso que haga de la Aplicación. En ese caso, las referencias al Usuario comprenden también a dicho representante.</p>
 
   <h2>2. DEFINICIONES</h2>
   <p>A los efectos de estos Términos, las expresiones que siguen tienen el significado que aquí se les asigna, en singular o en plural:</p>
@@ -131,8 +136,8 @@
   <p>15.4. El Usuario puede dirigir sus consultas a la dirección de contacto indicada en la cláusula 21. El Desarrollador procurará responderlas en un plazo razonable, sin que ello implique compromiso de plazo ni de resultado.</p>
 
   <h2>16. MODIFICACIÓN DE LOS TÉRMINOS</h2>
-  <p>16.1. El Desarrollador podrá modificar estos Términos en cualquier momento. La versión vigente estará siempre publicada en <a href="https://marcianitox.github.io/habityx/terminos.html">https://marcianitox.github.io/habityx/terminos.html</a>, con indicación de su fecha de última actualización.</p>
-  <p>16.2. Las modificaciones sustanciales se informarán, además, en la Aplicación o en las notas de la actualización correspondiente.</p>
+  <p>16.1. El Desarrollador podrá modificar estos Términos en cualquier momento. La versión vigente estará siempre publicada en <a href="https://marcianitox.github.io/habityx/terminos.html#es">https://marcianitox.github.io/habityx/terminos.html</a>, con indicación de su fecha de última actualización.</p>
+  <p>16.2. Las modificaciones sustanciales se informarán, además, en la Aplicación o en las notas de la actualización correspondiente, y la Aplicación podrá requerir su aceptación expresa para continuar utilizándola.</p>
   <p>16.3. Las modificaciones regirán desde su publicación. El uso de la Aplicación con posterioridad a ella importa su aceptación. Si el Usuario no estuviera de acuerdo con las modificaciones, deberá dejar de utilizar la Aplicación y desinstalarla.</p>
 
   <h2>17. VIGENCIA Y TERMINACIÓN</h2>
@@ -160,7 +165,6 @@
   <p>Desarrollador: Juan Ignacio Giraudo. Correo electrónico: <a href="mailto:habityxx@gmail.com">habityxx@gmail.com</a>.</p>
 </section>
 
-<hr>
 
 <!-- ===================================================== ENGLISH ===================================================== -->
 <section id="en" lang="en">
@@ -177,8 +181,9 @@
   <h2>1. PURPOSE, PARTIES AND ACCEPTANCE</h2>
   <p>1.1. These Terms of Use (the “Terms”) govern access to and use of the mobile application called “Habityx” (the “App”), developed and distributed by Juan Ignacio Giraudo (the “Developer”).</p>
   <p>1.2. Any person who downloads, installs, accesses or uses the App (the “User”) represents that they have read, understood and accepted, fully, freely and unconditionally, these Terms and the Privacy Policy published at <a href="https://marcianitox.github.io/habityx/privacidad.html#en">https://marcianitox.github.io/habityx/privacidad.html</a> (the “Privacy Policy”), which forms an integral part of these Terms.</p>
-  <p>1.3. If the User does not accept these Terms in their entirety, the User must refrain from using the App and must uninstall it from their devices.</p>
-  <p>1.4. The User represents that they have sufficient legal capacity to accept these Terms. If the User is a minor under the law of their country of residence, the User represents that their mother, father, guardian or legal representative has read and accepted these Terms on the User's behalf and assumes supervision of the User's use of the App. In that case, references to the User also include such representative.</p>
+  <p>1.3. Before its first use, the App asks the User to expressly accept these Terms and the Privacy Policy, by means of the checkbox and button provided for that purpose. Use of the App constitutes acceptance in any event.</p>
+  <p>1.4. If the User does not accept these Terms in their entirety, the User must refrain from using the App and must uninstall it from their devices.</p>
+  <p>1.5. The User represents that they have sufficient legal capacity to accept these Terms. If the User is a minor under the law of their country of residence, the User represents that their mother, father, guardian or legal representative has read and accepted these Terms on the User's behalf and assumes supervision of the User's use of the App. In that case, references to the User also include such representative.</p>
 
   <h2>2. DEFINITIONS</h2>
   <p>For the purposes of these Terms, the following expressions have the meanings given below, in the singular or plural:</p>
@@ -269,7 +274,7 @@
 
   <h2>16. CHANGES TO THESE TERMS</h2>
   <p>16.1. The Developer may amend these Terms at any time. The current version will always be published at <a href="https://marcianitox.github.io/habityx/terminos.html#en">https://marcianitox.github.io/habityx/terminos.html</a>, indicating its date of last update.</p>
-  <p>16.2. Material changes will also be announced in the App or in the release notes of the corresponding update.</p>
+  <p>16.2. Material changes will also be announced in the App or in the release notes of the corresponding update, and the App may require their express acceptance in order to continue using it.</p>
   <p>16.3. Changes take effect upon publication. Use of the App after publication constitutes acceptance of the changes. If the User does not agree with them, the User must stop using the App and uninstall it.</p>
 
   <h2>17. TERM AND TERMINATION</h2>
@@ -298,5 +303,11 @@
 </section>
 
 </main>
+<script>
+  // Sin #es ni #en en la dirección (por ejemplo, desde Google Play), se muestra el idioma del navegador
+  if (!location.hash && !(navigator.language || "es").toLowerCase().startsWith("es")) {
+    location.replace("#en");
+  }
+</script>
 </body>
 </html>

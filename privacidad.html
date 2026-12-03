@@ -19,7 +19,11 @@
   a { color: var(--acento); }
   .fecha { color: var(--suave); margin-bottom: 22px; }
   .aviso { background: var(--aviso); border: 1px solid var(--linea); border-radius: 12px; padding: 14px 18px; margin-bottom: 8px; }
-  hr { border: 0; border-top: 1px solid var(--linea); margin: 56px 0; }
+  /* Un idioma por vez: español, o inglés si la dirección termina en #en */
+  section { scroll-margin-top: 32px; }
+  #en { display: none; }
+  #en:target { display: block; }
+  main:has(#en:target) #es { display: none; }
 </style>
 </head>
 <body>
@@ -27,7 +31,7 @@
 
 <!-- ===================================================== ESPAÑOL ===================================================== -->
 <section id="es" lang="es">
-  <nav><a href="terminos.html">Términos y Condiciones</a> · Política de Privacidad · <a href="#en">English</a></nav>
+  <nav><a href="terminos.html#es">Términos y Condiciones</a> · Política de Privacidad · <a href="#en">English</a></nav>
 
   <h1>Política de Privacidad de Habityx</h1>
   <p class="fecha">Fecha de última actualización: 3 de diciembre de 2026</p>
@@ -39,8 +43,8 @@
   <h2>1. RESPONSABLE Y ÁMBITO DE APLICACIÓN</h2>
   <p>1.1. La presente Política de Privacidad (en adelante, la «Política») describe el tratamiento de la información vinculada con la aplicación móvil denominada «Habityx» (en adelante, la «Aplicación»), desarrollada y distribuida por Juan Ignacio Giraudo (en adelante, el «Desarrollador»), quien es el responsable de los Datos Personales que, conforme a esta Política, eventualmente reciba.</p>
   <p>1.2. Esta Política comprende: (a) la Aplicación; (b) las comunicaciones que se dirijan al Desarrollador; (c) el programa de pruebas de la Aplicación en Google Play; y (d) las páginas web en las que se publican esta Política y los Términos y Condiciones de Uso.</p>
-  <p>1.3. Esta Política forma parte integrante de los Términos y Condiciones de Uso publicados en <a href="https://marcianitox.github.io/habityx/terminos.html">https://marcianitox.github.io/habityx/terminos.html</a> (en adelante, los «Términos»).</p>
-  <p>1.4. La utilización de la Aplicación importa el conocimiento y la aceptación de esta Política.</p>
+  <p>1.3. Esta Política forma parte integrante de los Términos y Condiciones de Uso publicados en <a href="https://marcianitox.github.io/habityx/terminos.html#es">https://marcianitox.github.io/habityx/terminos.html</a> (en adelante, los «Términos»).</p>
+  <p>1.4. El Usuario acepta esta Política en forma expresa antes del primer uso de la Aplicación, conforme a la cláusula 1.3 de los Términos. La utilización de la Aplicación importa, en todo caso, su conocimiento y aceptación.</p>
 
   <h2>2. DEFINICIONES</h2>
   <p>A los efectos de esta Política, las expresiones que siguen tienen el significado que aquí se les asigna, en singular o en plural:</p>
@@ -142,7 +146,7 @@
   <p>15.3. Los menores de edad no deben comunicarse con el Desarrollador ni solicitar su incorporación al programa de pruebas sin la autorización de su madre, padre, tutor o representante legal. Si el Desarrollador toma conocimiento de que recibió Datos Personales de un menor de trece (13) años sin esa autorización, los suprimirá.</p>
 
   <h2>16. MODIFICACIONES</h2>
-  <p>16.1. El Desarrollador podrá modificar esta Política en cualquier momento. La versión vigente estará siempre publicada en <a href="https://marcianitox.github.io/habityx/privacidad.html">https://marcianitox.github.io/habityx/privacidad.html</a>, con indicación de su fecha de última actualización.</p>
+  <p>16.1. El Desarrollador podrá modificar esta Política en cualquier momento. La versión vigente estará siempre publicada en <a href="https://marcianitox.github.io/habityx/privacidad.html#es">https://marcianitox.github.io/habityx/privacidad.html</a>, con indicación de su fecha de última actualización.</p>
   <p>16.2. Las modificaciones sustanciales se informarán, además, en la Aplicación o en las notas de la actualización correspondiente.</p>
   <p>16.3. Si una versión futura de la Aplicación modificara el tratamiento descripto en las cláusulas 3 a 9, esta Política se actualizará antes de la distribución de esa versión.</p>
 
@@ -158,7 +162,6 @@
   <p>Responsable: Juan Ignacio Giraudo. Correo electrónico: <a href="mailto:habityxx@gmail.com">habityxx@gmail.com</a>.</p>
 </section>
 
-<hr>
 
 <!-- ===================================================== ENGLISH ===================================================== -->
 <section id="en" lang="en">
@@ -176,7 +179,7 @@
   <p>1.1. This Privacy Policy (the “Policy”) describes the handling of information related to the mobile application called “Habityx” (the “App”), developed and distributed by Juan Ignacio Giraudo (the “Developer”), who is the controller of any Personal Data that the Developer may receive under this Policy.</p>
   <p>1.2. This Policy covers: (a) the App; (b) communications addressed to the Developer; (c) the App's testing program on Google Play; and (d) the web pages on which this Policy and the Terms of Use are published.</p>
   <p>1.3. This Policy forms an integral part of the Terms of Use published at <a href="https://marcianitox.github.io/habityx/terminos.html#en">https://marcianitox.github.io/habityx/terminos.html</a> (the “Terms”).</p>
-  <p>1.4. Use of the App constitutes acknowledgment and acceptance of this Policy.</p>
+  <p>1.4. The User expressly accepts this Policy before the first use of the App, as provided in section 1.3 of the Terms. Use of the App constitutes acknowledgment and acceptance of this Policy in any event.</p>
 
   <h2>2. DEFINITIONS</h2>
   <p>For the purposes of this Policy, the following expressions have the meanings given below, in the singular or plural:</p>
@@ -295,5 +298,11 @@
 </section>
 
 </main>
+<script>
+  // Sin #es ni #en en la dirección (por ejemplo, desde Google Play), se muestra el idioma del navegador
+  if (!location.hash && !(navigator.language || "es").toLowerCase().startsWith("es")) {
+    location.replace("#en");
+  }
+</script>
 </body>
 </html>
